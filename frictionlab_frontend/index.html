@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FrictionLab — turn everyday problems into tested solutions.">
+  <title>FrictionLab — Community problem solving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="FrictionLab home">
+      <span class="brand-mark">f</span><span>friction<span class="brand-light">lab</span></span>
+    </a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+      <a class="nav-link" href="#problems"><span class="nav-icon">◈</span> Explore problems <span class="nav-count">12</span></a>
+      <a class="nav-link" href="#investigations"><span class="nav-icon">⌕</span> Investigations</a>
+      <a class="nav-link" href="#my-work"><span class="nav-icon">▤</span> My contributions</a>
+    </nav>
+    <div class="workspace-label second-label">YOUR SPACE</div>
+    <nav class="main-nav">
+      <a class="nav-link" href="#saved"><span class="nav-icon">♡</span> Saved problems</a>
+      <a class="nav-link" href="#guidelines"><span class="nav-icon">ⓘ</span> Community guide</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-icon">✳</div>
+        <strong>Have a problem?</strong>
+        <p>Good ideas start with noticing what could be better.</p>
+        <button class="text-button" data-open-modal>Report a problem <span>↗</span></button>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar">MM</div>
+        <div><strong>Mohammed M.</strong><small>Community member</small></div>
+        <button class="more-button" aria-label="Profile menu">•••</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button>
+        <div class="top-avatar">MM</div>
+      </div>
+    </header>
+
+    <section class="welcome-row">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span> COMMUNITY WORKSPACE</div>
+        <h1>Good morning, Mohammed<span class="wave">✳</span></h1>
+        <p class="subtitle">Small observations can lead to meaningful change. What will you help improve today?</p>
+      </div>
+      <button class="primary-button" data-open-modal><span>＋</span> Report a problem</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Community statistics">
+      <article class="stat-card">
+        <div class="stat-top"><span>Open problems</span><span class="stat-icon amber">◈</span></div>
+        <div class="stat-number">128</div><div class="stat-foot"><span class="trend">↗ 12%</span> <span>from last month</span></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Active investigations</span><span class="stat-icon violet">⌕</span></div>
+        <div class="stat-number">34</div><div class="stat-foot"><span class="trend">↗ 8%</span> <span>from last month</span></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Solutions tested</span><span class="stat-icon green">✓</span></div>
+        <div class="stat-number">56</div><div class="stat-foot"><span class="trend">↗ 18%</span> <span>from last month</span></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Community members</span><span class="stat-icon blue">♙</span></div>
+        <div class="stat-number">1,204</div><div class="stat-foot"><span class="trend">↗ 6%</span> <span>from last month</span></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <div class="section-heading">
+          <div><div class="eyebrow">MAKE AN IMPACT</div><h2>Problems that need attention</h2></div>
+          <a class="view-link" href="#problems">Explore all <span>→</span></a>
+        </div>
+        <div class="filter-row">
+          <div class="filter-tabs" role="tablist" aria-label="Filter problems">
+            <button class="filter-tab selected" data-filter="all">All problems <span>12</span></button>
+            <button class="filter-tab" data-filter="investigating">Investigating</button>
+            <button class="filter-tab" data-filter="new">New</button>
+          </div>
+          <button class="sort-button" id="sortButton">Recently added⌄</button>
+        </div>
+
+        <div class="problem-list" id="problemList">
+          <article class="problem-card" data-status="investigating">
+            <div class="problem-symbol symbol-orange">⌁</div>
+            <div class="problem-body">
+              <div class="problem-meta"><span class="category">CAMPUS & EDUCATION</span><span class="status status-investigating">● Investigating</span></div>
+              <h3>Unstable Wi-Fi connection in the library</h3>
+              <p>The connection drops frequently, especially during afternoon study hours, making research and online learning difficult.</p>
+              <div class="problem-footer"><span>♧ 18 supporters</span><span>◷ 2 days ago</span><span class="byline">Reported by <b>Sarah K.</b></span></div>
+            </div>
+            <button class="card-arrow" aria-label="View problem">↗</button>
+          </article>
+          <article class="problem-card" data-status="new">
+            <div class="problem-symbol symbol-blue">⌖</div>
+            <div class="problem-body">
+              <div class="problem-meta"><span class="category">TRANSPORT</span><span class="status status-new">● New</span></div>
+              <h3>Long waiting times at the bus stop</h3>
+              <p>Commuters are unsure when the next bus will arrive, leading to long waits and crowded stops during peak hours.</p>
+              <div class="problem-footer"><span>♧ 11 supporters</span><span>◷ 5 hours ago</span><span class="byline">Reported by <b>Eric N.</b></span></div>
+            </div>
+            <button class="card-arrow" aria-label="View problem">↗</button>
+          </article>
+          <article class="problem-card" data-status="investigating">
+            <div class="problem-symbol symbol-green">♧</div>
+            <div class="problem-body">
+              <div class="problem-meta"><span class="category">ENVIRONMENT</span><span class="status status-investigating">● Investigating</span></div>
+              <h3>Water wastage from leaking public taps</h3>
+              <p>Several public taps continue leaking after use. We need to understand where it happens most and what repair process works.</p>
+              <div class="problem-footer"><span>♧ 26 supporters</span><span>◷ 1 week ago</span><span class="byline">Reported by <b>Jean P.</b></span></div>
+            </div>
+            <button class="card-arrow" aria-label="View problem">↗</button>
+          </article>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>No problems match this filter yet.</div>
+      </div>
+
+      <aside class="right-column">
+        <section class="side-panel progress-panel">
+          <div class="panel-heading"><h3>Your activity</h3><a href="#my-work">View all</a></div>
+          <div class="activity-score"><div class="score-ring"><span>4</span><small>points</small></div><div><strong>You're getting started!</strong><p>Every contribution helps the community move forward.</p></div></div>
+          <div class="progress-line"><span style="width:40%"></span></div>
+          <div class="progress-caption"><span>Next level</span><b>4 / 10 points</b></div>
+        </section>
+        <section class="side-panel">
+          <div class="panel-heading"><h3>How it works</h3><span class="tiny-spark">✳</span></div>
+          <div class="step-list">
+            <div class="step"><span class="step-number">01</span><div><strong>Notice a problem</strong><p>Describe what is happening and where.</p></div></div>
+            <div class="step"><span class="step-number">02</span><div><strong>Investigate together</strong><p>Gather observations and understand causes.</p></div></div>
+            <div class="step"><span class="step-number">03</span><div><strong>Test a solution</strong><p>Try an idea and share the evidence.</p></div></div>
+            <div class="step"><span class="step-number">04</span><div><strong>Learn what works</strong><p>Evaluate results and improve the idea.</p></div></div>
+          </div>
+        </section>
+        <section class="quote-panel"><span>“</span><p>Progress begins when someone cares enough to ask why.</p><small>THE FRICTIONLAB PRINCIPLE</small></section>
+      </aside>
+    </section>
+    <footer class="footer"><span>© 2026 FrictionLab</span><span>Built for curious minds <b>✳</b></span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="problemModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow">START WITH AN OBSERVATION</div>
+      <h2 id="modalTitle">Report a problem</h2>
+      <p class="modal-intro">Describe something that could work better. You don't need to know the solution yet.</p>
+      <form id="problemForm">
+        <label for="problemTitle">Problem title</label>
+        <input id="problemTitle" name="title" required maxlength="90" placeholder="e.g. Street lights are not working">
+        <label for="problemCategory">Category</label>
+        <select id="problemCategory" name="category" required>
+          <option value="">Choose a category</option><option>Campus & education</option><option>Transport</option><option>Environment</option><option>Technology</option><option>Community & safety</option><option>Other</option>
+        </select>
+        <label for="problemDescription">What is happening?</label>
+        <textarea id="problemDescription" name="description" rows="4" required maxlength="600" placeholder="Explain what you observed, where it happens, and who it affects..."></textarea>
+        <div class="form-note">Please don't include private information about other people.</div>
+        <button class="primary-button submit-button" type="submit">Submit problem <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
