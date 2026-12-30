@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Problems | Ideatelab</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'problems/styles.css' %}">
+</head>
+
+<body class="explore-page">
+
+    <header class="report-header">
+        <a href="{% url 'dashboard' %}" class="brand">Ideatelab</a>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'report_problem' %}">Report a Problem</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="explore-container">
+
+        <section class="explore-intro">
+            <span class="section-label">COMMUNITY DISCOVERY</span>
+
+            <h1>Explore Community Problems</h1>
+
+            <p>
+                Discover challenges reported by other members
+                and learn what is happening in your community.
+            </p>
+        </section>
+
+        <section class="problems-grid">
+
+            {% for problem in problems %}
+
+                <article class="problem-card">
+
+                    <span class="problem-category">
+                        {{ problem.get_category_display }}
+                    </span>
+
+                    <h2>{{ problem.title }}</h2>
+
+                    <p class="problem-description">
+                        {{ problem.description|truncatewords:25 }}
+                    </p>
+
+                    <div class="problem-meta">
+                        <span>
+                            Location: {{ problem.location|default:"Not specified" }}
+                        </span>
+
+                        <span>
+                            Reported by: {{ problem.reported_by.username }}
+                        </span>
+
+                        <span>
+                            {{ problem.created_at|date:"d M Y" }}
+                        </span>
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-problems">
+                    <h2>No problems reported yet.</h2>
+                    <p>Be the first member to share a community problem.</p>
+
+                    <a href="{% url 'report_problem' %}" class="card-link">
+                        Report a Problem →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

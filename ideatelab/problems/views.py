@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from .forms import ProblemForm
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Problem
+
 
 
 @login_required
@@ -25,4 +28,29 @@ def report_problem(request):
         request,
         'problems/report_problem.html',
         {'form': form}
+    )
+
+@login_required
+def explore_problems(request):
+
+    problems = Problem.objects.all().order_by('-created_at')
+
+    return render(
+        request,
+        'problems/explore_problems.html',
+        {'problems': problems}
+    )
+
+@login_required
+def problem_detail(request, problem_id):
+
+    problem = get_object_or_404(
+        Problem,
+        id=problem_id
+    )
+
+    return render(
+        request,
+        'problems/problem_detail.html',
+        {'problem': problem}
     )

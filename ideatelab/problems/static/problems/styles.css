@@ -187,3 +187,99 @@
         margin: 35px auto;
     }
 }
+
+/* =================================
+   IDEATELAB - EXPLORE PROBLEMS
+================================= */
+
+.explore-page {
+    background: #f5f7f5;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.explore-container {
+    width: min(1100px, 90%);
+    margin: 55px auto;
+}
+
+.explore-intro {
+    margin-bottom: 35px;
+}
+
+.explore-intro h1 {
+    color: #26352c;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.explore-intro p {
+    color: #68736c;
+    line-height: 1.7;
+}
+
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.problem-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e6ebe7;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.problem-category {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e8f3ed;
+    color: #267451;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.problem-card h2 {
+    color: #26352c;
+    font-size: 21px;
+    margin: 18px 0 12px;
+}
+
+.problem-description {
+    color: #68736c;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.problem-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-top: 1px solid #edf0ed;
+    padding-top: 16px;
+    margin-top: 20px;
+    color: #7b857e;
+    font-size: 12px;
+}
+
+.empty-problems {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .problems-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-intro h1 {
+        font-size: 27px;
+    }
+}
