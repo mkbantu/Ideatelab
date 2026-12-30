@@ -1,0 +1,189 @@
+
+/* =================================
+   IDEATELAB - PROBLEM REPORTING
+================================= */
+
+.report-page {
+    background: #f5f7f5;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #e5eae6;
+}
+
+.report-header .brand {
+    color: #267451;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.report-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.report-header nav a {
+    color: #444;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.report-header nav a:hover {
+    color: #267451;
+}
+
+/* Main Container */
+
+.report-container {
+    width: min(700px, 90%);
+    margin: 55px auto;
+}
+
+/* Introduction */
+
+.report-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: #267451;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.report-intro h1 {
+    color: #26352c;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.report-intro p {
+    color: #68736c;
+    line-height: 1.7;
+}
+
+/* Form Card */
+
+.report-card {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    border: 1px solid #e6ebe7;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Form Fields */
+
+.report-form .form-group {
+    margin-bottom: 23px;
+}
+
+.report-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34443a;
+    font-weight: 600;
+}
+
+.report-form input,
+.report-form textarea,
+.report-form select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce3de;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    background: white;
+}
+
+.report-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.report-form input:focus,
+.report-form textarea:focus,
+.report-form select:focus {
+    border-color: #267451;
+    box-shadow: 0 0 0 3px rgba(38, 116, 81, 0.1);
+}
+
+/* Submit Button */
+
+.report-form .primary-button {
+    width: 100%;
+    padding: 14px;
+    background: #267451;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.report-form .primary-button:hover {
+    background: #1d5c3e;
+}
+
+/* Errors */
+
+.error-message,
+.form-errors {
+    display: block;
+    color: #c0392b;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+/* Footer Note */
+
+.report-note {
+    text-align: center;
+    color: #7b857e;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .report-card {
+        padding: 22px;
+    }
+
+    .report-header {
+        padding: 18px 5%;
+    }
+
+    .report-header nav {
+        gap: 12px;
+    }
+
+    .report-intro h1 {
+        font-size: 28px;
+    }
+
+    .report-container {
+        margin: 35px auto;
+    }
+}

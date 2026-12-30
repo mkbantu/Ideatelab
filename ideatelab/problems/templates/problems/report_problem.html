@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report a Problem | Ideatelab</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'problems/styles.css' %}">
+</head>
+
+<body class="report-page">
+
+    <header class="report-header">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            Ideatelab
+        </a>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="report-container">
+
+        <section class="report-intro">
+
+            <span class="section-label">
+                COMMUNITY CONTRIBUTION
+            </span>
+
+            <h1>Report a Problem</h1>
+
+            <p>
+                Every meaningful solution starts with identifying
+                a problem. Tell the community what needs attention.
+            </p>
+
+        </section>
+
+        <section class="report-card">
+
+            <form method="POST" class="report-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="error-message">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="primary-button">
+                    Submit Problem
+                </button>
+
+            </form>
+
+        </section>
+
+        <p class="report-note">
+            Your report will be associated with your account.
+        </p>
+
+    </main>
+
+</body>
+</html>
