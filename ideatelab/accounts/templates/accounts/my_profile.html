@@ -1,0 +1,80 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Ideatelab</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/styles.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <a href="{% url 'dashboard' %}" class="brand">
+                <span class="brand-mark">I</span>
+                <span>Ideatelab</span>
+            </a>
+
+            <div class="eyebrow">YOUR ACCOUNT</div>
+
+            <h1>My Profile</h1>
+
+            {% if profile.profile_picture %}
+
+                <img
+                    src="{{ profile.profile_picture.url }}"
+                    alt="Profile picture"
+                    class="profile-picture"
+                >
+
+            {% else %}
+
+                <div class="profile-placeholder">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+            {% endif %}
+
+            <div class="profile-details">
+
+                <h2>{{ request.user.username }}</h2>
+
+                <p>{{ request.user.email }}</p>
+
+                <h3>About me</h3>
+
+                {% if profile.bio %}
+                    <p>{{ profile.bio }}</p>
+                {% else %}
+                    <p>No biography added yet.</p>
+                {% endif %}
+
+            </div>
+
+            <a href="{% url 'edit_profile' %}"
+               class="primary-button">
+                Edit profile →
+            </a>
+
+            <div class="auth-footer">
+                <a href="{% url 'dashboard' %}">
+                    Back to dashboard
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+```

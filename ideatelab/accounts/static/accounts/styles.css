@@ -1,0 +1,505 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #267451;
+    --green-dark: #1c563c;
+    --green-light: #eaf4ee;
+
+    --background: #f7f9f7;
+    --surface: #ffffff;
+
+    --text: #202b25;
+    --muted: #78847d;
+
+    --line: #e5ebe6;
+    --danger: #c0392b;
+
+    --shadow: 0 12px 40px rgba(30, 60, 42, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+a {
+    text-decoration: none;
+    color: var(--green);
+}
+
+/* BRAND */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+
+    color: var(--text);
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--green);
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+.brand-light {
+    color: var(--green);
+}
+
+/* REGISTRATION PAGE */
+
+.auth-page {
+    min-height: 100vh;
+}
+
+.auth-container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+
+    background: var(--surface);
+
+    padding: 38px;
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+}
+
+.eyebrow {
+    margin-top: 32px;
+
+    color: var(--green);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+}
+
+.auth-card h1 {
+    margin-top: 12px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.auth-description {
+    margin-top: 10px;
+    margin-bottom: 28px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    background: #fff;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(38, 116, 81, 0.1);
+}
+
+.help-text {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.help-text ul {
+    padding-left: 18px;
+    margin-top: 5px;
+}
+
+.field-error,
+.error-message {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.error-message {
+    padding: 12px;
+    background: #fff0ee;
+    border-radius: 7px;
+}
+
+/* BUTTON */
+
+.primary-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: var(--green);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+/* FOOTER */
+
+.auth-footer {
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    font-weight: 700;
+}
+
+.auth-bottom {
+    margin-top: 32px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--line);
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* DASHBOARD */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: #f7f9f7;
+}
+
+.dashboard-header {
+    min-height: 75px;
+    padding: 15px 7%;
+    background: white;
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.dashboard-nav a {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-nav form {
+    margin: 0;
+}
+
+.logout-button {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.welcome-section {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin-bottom: 45px;
+}
+
+.welcome-section h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.welcome-section p,
+.section-description {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.dashboard-section h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    margin-bottom: 25px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 220px;
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.card-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.coming-soon {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--green-light);
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+}
+.form-group textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    cursor: text;
+}
+
+.form-group textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(38, 116, 81, 0.1);
+}
+
+.profile-picture,
+.profile-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 25px auto;
+    overflow: hidden;
+}
+
+.profile-picture {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid var(--green-light);
+    background: white;
+}
+
+.profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 45px;
+    font-weight: 700;
+}
+
+.profile-details {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.profile-details h2 {
+    font-family: 'Manrope', sans-serif;
+    margin-bottom: 8px;
+}
+
+.profile-details h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.profile-details p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}

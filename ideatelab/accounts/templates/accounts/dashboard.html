@@ -1,0 +1,178 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Ideatelab</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/styles.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            <span class="brand-mark">I</span>
+            <span>Ideatelab</span>
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+        </nav>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <div>
+                <div class="eyebrow">YOUR COMMUNITY</div>
+
+                <h1>
+                    Welcome, {{ request.user.username }}!
+                </h1>
+
+                <p>
+                    Welcome to Ideatelab. Together, we can identify
+                    everyday problems, investigate their causes,
+                    and develop meaningful solutions.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <h2>Explore Ideatelab</h2>
+
+            <p class="section-description">
+                Choose what you would like to do today.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+
+                    <div class="card-icon">🔍</div>
+
+                    <h3>Explore Problems</h3>
+
+                    <p>
+                        Discover everyday problems reported
+                        by members of the community.
+                    </p>
+
+                    <span class="coming-soon">
+                        Coming soon
+                    </span>
+
+                </article>
+
+
+                <article class="dashboard-card">
+
+                    <div class="card-icon">📝</div>
+
+                    <h3>Report a Problem</h3>
+
+                    <p>
+                        Share a problem you have discovered
+                        and help the community investigate it.
+                    </p>
+
+                    <span class="coming-soon">
+                        Coming soon
+                    </span>
+
+                </article>
+
+
+              <article class="dashboard-card">
+
+                <div class="card-icon">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View your personal information, biography,
+                    and profile picture. You can also update your details.
+                </p>
+
+                <a href="{% url 'my_profile' %}" class="card-link">
+                    View profile →
+                </a>
+
+                <br><br>
+
+                <a href="{% url 'edit_profile' %}" class="card-link">
+                    Edit profile →
+                </a>
+
+            </article>
+
+
+                <article class="dashboard-card">
+
+                    <div class="card-icon">🧪</div>
+
+                    <h3>Investigations</h3>
+
+                    <p>
+                        Investigate causes and share observations
+                        about reported problems.
+                    </p>
+
+                    <span class="coming-soon">
+                        Coming soon
+                    </span>
+
+                </article>
+
+
+                <article class="dashboard-card">
+
+                    <div class="card-icon">💡</div>
+
+                    <h3>Solutions</h3>
+
+                    <p>
+                        Propose solutions, test ideas and
+                        share evidence of your results.
+                    </p>
+
+                    <span class="coming-soon">
+                        Coming soon
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            Ideatelab — Observe. Investigate. Experiment. Improve.
+        </footer>
+
+    </main>
+
+</body>
+</html>

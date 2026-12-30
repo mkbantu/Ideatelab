@@ -1,0 +1,85 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Ideatelab</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/styles.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <a href="#" class="brand">
+                <span class="brand-mark">I</span>
+                <span>Ideatelab</span>
+            </a>
+
+            <div class="eyebrow">WELCOME BACK</div>
+
+            <h1>Log in to Ideatelab</h1>
+
+            <p class="auth-description">
+                Continue investigating problems and
+                discovering meaningful solutions.
+            </p>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Log in <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create account</a>
+            </div>
+
+            <div class="auth-bottom">
+                Observe. Investigate. Experiment. Improve.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
