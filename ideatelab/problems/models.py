@@ -39,3 +39,21 @@ class Problem(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ProblemImage(models.Model):
+
+    problem = models.ForeignKey(
+        Problem,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
+
+    image = models.ImageField(
+        upload_to='problem_images/'
+    )
+
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Image for {self.problem.title}"

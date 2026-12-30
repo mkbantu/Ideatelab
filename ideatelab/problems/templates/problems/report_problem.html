@@ -45,7 +45,9 @@
 
         <section class="report-card">
 
-            <form method="POST" class="report-form">
+           <form method="POST"
+                enctype="multipart/form-data"
+                class="report-form">
 
                 {% csrf_token %}
 
@@ -78,6 +80,26 @@
                     </div>
 
                 {% endfor %}
+                <div class="form-group">
+
+                    <label for="problem-images">
+                        Upload Problem Photographs
+                    </label>
+
+                    <input
+                        type="file"
+                        id="problem-images"
+                        name="images"
+                        accept="image/*"
+                        multiple
+                    >
+
+                    <small>
+                        Upload photographs that help explain the problem.
+                        You can select multiple images.
+                    </small>
+
+                </div>
 
                 <button type="submit" class="primary-button">
                     Submit Problem

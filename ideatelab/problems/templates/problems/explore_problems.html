@@ -64,6 +64,10 @@
                             {{ problem.created_at|date:"d M Y" }}
                         </span>
                     </div>
+                    <a href="{% url 'problem_detail' problem.id %}"
+                        class="card-link">
+                            View Details →
+                        </a>
 
                 </article>
 

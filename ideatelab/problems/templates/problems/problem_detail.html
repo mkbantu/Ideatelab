@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ problem.title }} | Ideatelab</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'problems/styles.css' %}">
+</head>
+
+<body class="problem-detail-page">
+
+    <!-- HEADER -->
+    <header class="report-header">
+        <a href="{% url 'dashboard' %}" class="brand">
+            Ideatelab
+        </a>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'explore_problems' %}">Explore Problems</a>
+            <a href="{% url 'report_problem' %}">Report Problem</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+    </header>
+
+
+    <main class="detail-container">
+
+        <!-- BREADCRUMB -->
+        <div class="detail-breadcrumb">
+            <a href="{% url 'explore_problems' %}">
+                Explore Problems
+            </a>
+            <span>/</span>
+            <span>Problem Details</span>
+        </div>
+
+
+        <!-- PROBLEM HEADING -->
+        <section class="detail-heading">
+
+            <span class="problem-category">
+                {{ problem.get_category_display }}
+            </span>
+
+            <h1>{{ problem.title }}</h1>
+
+            <p>
+                Understand this community challenge and discover
+                opportunities to make a difference.
+            </p>
+
+        </section>
+
+
+        <!-- MAIN TWO-COLUMN LAYOUT -->
+        <div class="detail-layout">
+
+            <!-- LEFT CONTENT COLUMN -->
+            <div class="detail-content">
+
+                <!-- PROBLEM OVERVIEW -->
+                <section class="detail-main-card">
+
+                    <div class="detail-section-title">
+                        <h2>Problem Overview</h2>
+                    </div>
+
+                    <div class="detail-description">
+                        {{ problem.description|linebreaks }}
+                    </div>
+
+                    <div class="detail-divider"></div>
+
+                    <div class="detail-information">
+
+                        <div class="information-item">
+                            <span class="information-label">
+                                Category
+                            </span>
+                            <strong>
+                                {{ problem.get_category_display }}
+                            </strong>
+                        </div>
+
+                        <div class="information-item">
+                            <span class="information-label">
+                                Location
+                            </span>
+                            <strong>
+                                {{ problem.location|default:"Not specified" }}
+                            </strong>
+                        </div>
+
+                        <div class="information-item">
+                            <span class="information-label">
+                                Date reported
+                            </span>
+                            <strong>
+                                {{ problem.created_at|date:"d F Y" }}
+                            </strong>
+                        </div>
+
+                        <div class="information-item">
+                            <span class="information-label">
+                                Last updated
+                            </span>
+                            <strong>
+                                {{ problem.updated_at|date:"d F Y" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROBLEM PHOTOGRAPHS -->
+                <section class="detail-main-card problem-gallery">
+
+                    <div class="detail-section-title">
+                        <h2>Problem Evidence & Photographs</h2>
+
+                        <p>
+                            Photographs provided by the reporting
+                            member to help explain the problem.
+                        </p>
+                    </div>
+
+                    <div class="problem-images-grid">
+
+                        {% for image in problem.images.all %}
+
+                            <div class="problem-image-item">
+
+                                <img
+                                    src="{{ image.image.url }}"
+                                    alt="Evidence for {{ problem.title }}"
+                                >
+
+                            </div>
+
+                        {% empty %}
+
+                            <div class="no-images">
+                                <p>No photographs have been uploaded yet.</p>
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- FUTURE INVESTIGATIONS -->
+                <section class="detail-main-card">
+
+                    <div class="detail-section-title">
+                        <h2>Investigations</h2>
+
+                        <p>
+                            Understand the possible causes behind
+                            this community problem.
+                        </p>
+                    </div>
+
+                    <div class="coming-feature">
+                        <span>🔬</span>
+
+                        <div>
+                            <h3>Investigate this problem</h3>
+
+                            <p>
+                                Community members will be able to
+                                investigate causes, record observations
+                                and share findings here.
+                            </p>
+
+                            <span class="feature-status">
+                                Coming soon
+                            </span>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- FUTURE SOLUTIONS -->
+                <section class="detail-main-card">
+
+                    <div class="detail-section-title">
+                        <h2>Proposed Solutions</h2>
+
+                        <p>
+                            Explore ideas that could help solve
+                            this problem.
+                        </p>
+                    </div>
+
+                    <div class="coming-feature">
+                        <span>💡</span>
+
+                        <div>
+                            <h3>Suggest a solution</h3>
+
+                            <p>
+                                Members will be able to propose ideas,
+                                test solutions and share their results.
+                            </p>
+
+                            <span class="feature-status">
+                                Coming soon
+                            </span>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- FUTURE COMMUNITY DISCUSSIONS -->
+                <section class="detail-main-card">
+
+                    <div class="detail-section-title">
+                        <h2>Community Contributions</h2>
+
+                        <p>
+                            Share experiences and help the community
+                            understand this challenge.
+                        </p>
+                    </div>
+
+                    <div class="coming-feature">
+                        <span>💬</span>
+
+                        <div>
+                            <h3>Community discussion</h3>
+
+                            <p>
+                                Members will be able to contribute
+                                their experiences and suggestions.
+                            </p>
+
+                            <span class="feature-status">
+                                Coming soon
+                            </span>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="detail-sidebar">
+
+                <!-- REPORTER -->
+                <div class="reporter-card">
+
+                    <h3>Reported By</h3>
+
+                    <div class="reporter-avatar">
+                        {{ problem.reported_by.username|first|upper }}
+                    </div>
+
+                    <h4>
+                        {{ problem.reported_by.username }}
+                    </h4>
+
+                    <p>Community Member</p>
+
+                </div>
+
+
+                <!-- PROBLEM INFORMATION -->
+                <div class="detail-actions">
+
+                    <h3>About this report</h3>
+
+                    <p>
+                        This problem was submitted by a member
+                        of the Ideatelab community.
+                    </p>
+
+                    <a href="{% url 'explore_problems' %}"
+                       class="detail-button secondary-detail-button">
+                        Explore More Problems
+                    </a>
+
+                    <a href="{% url 'report_problem' %}"
+                       class="detail-button primary-detail-button">
+                        Report a Problem
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- BACK LINK -->
+        <div class="detail-back">
+            <a href="{% url 'explore_problems' %}">
+                ← Back to Explore Problems
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>
