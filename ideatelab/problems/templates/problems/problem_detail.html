@@ -222,38 +222,75 @@
 
 
 
-
-                <!-- FUTURE SOLUTIONS -->
+                <!-- PROPOSED SOLUTIONS -->
                 <section class="detail-main-card">
 
                     <div class="detail-section-title">
                         <h2>Proposed Solutions</h2>
-
                         <p>
-                            Explore ideas that could help solve
-                            this problem.
+                            Explore ideas and practical approaches proposed by
+                            the community to address this problem.
                         </p>
                     </div>
 
-                    <div class="coming-feature">
-                        <span>💡</span>
+                    <a href="{% url 'create_solution' problem.id %}"
+                    class="detail-button primary-detail-button">
+                        + Propose a Solution
+                    </a>
 
-                        <div>
-                            <h3>Suggest a solution</h3>
+                    <div class="solutions-list">
 
-                            <p>
-                                Members will be able to propose ideas,
-                                test solutions and share their results.
+                        {% for solution in solutions %}
+
+                            <article class="solution-item">
+
+                                <h3>{{ solution.title }}</h3>
+
+                                <p>{{ solution.description }}</p>
+
+                                <h4>Implementation Plan</h4>
+                                <p>{{ solution.implementation_plan }}</p>
+
+                                <h4>Expected Impact</h4>
+                                <p>{{ solution.expected_impact }}</p>
+
+                                <h4>Results</h4>
+                                <p>
+                                    {{ solution.results|default:"This solution has not been evaluated yet." }}
+                                </p>
+
+                                <div class="solution-meta">
+                                    <span>
+                                        Proposed by:
+                                        <strong>{{ solution.proposed_by.username }}</strong>
+                                    </span>
+
+                                    <span>
+                                        Status: {{ solution.get_status_display }}
+                                    </span>
+
+                                    <span>
+                                        {{ solution.created_at|date:"d F Y" }}
+                                    </span>
+                                </div>
+
+                            </article>
+
+                        {% empty %}
+
+                            <p class="no-solutions">
+                                No solutions have been proposed yet.
+                                Be the first to share an idea!
                             </p>
 
-                            <span class="feature-status">
-                                Coming soon
-                            </span>
-                        </div>
+                        {% endfor %}
+
                     </div>
 
                 </section>
 
+
+               
 
                 <!-- FUTURE COMMUNITY DISCUSSIONS -->
                 <section class="detail-main-card">

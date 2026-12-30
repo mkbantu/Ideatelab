@@ -11,7 +11,7 @@ urlpatterns = [
     'investigations/',
     include('investigations.urls')
 ),
-
+    path('solutions/', include('solutions.urls')),
 ]
 
 if settings.DEBUG:

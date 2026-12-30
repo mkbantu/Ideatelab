@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Propose a Solution | Ideatelab</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'solutions/styles.css' %}">
+</head>
+
+<body class="solution-page">
+
+    <header class="solution-header">
+        <a href="{% url 'problem_detail' problem.id %}" class="solution-logo">
+            Ideatelab
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            Dashboard
+        </a>
+    </header>
+
+    <main class="solution-container">
+
+        <div class="solution-heading">
+            <span class="solution-label">COMMUNITY SOLUTIONS</span>
+            <h1>Propose a Solution</h1>
+            <p>
+                Share your idea and help the community find a practical
+                way to address this problem.
+            </p>
+        </div>
+
+        <section class="target-problem">
+            <h3>Problem you are addressing</h3>
+            <h2>{{ problem.title }}</h2>
+            <p>{{ problem.description }}</p>
+        </section>
+
+        <section class="solution-form-card">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="solution-form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="submit-solution">
+                    Submit Solution
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -668,3 +668,48 @@
     font-size: 14px;
     margin-top: 20px;
 }
+
+/* =================================
+   PROPOSED SOLUTIONS
+================================= */
+
+.solutions-list {
+    margin-top: 25px;
+}
+
+.solution-item {
+    padding: 22px 0;
+    border-top: 1px solid #edf0ed;
+}
+
+.solution-item h3 {
+    color: #26352c;
+    font-size: 18px;
+}
+
+.solution-item h4 {
+    color: #267451;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.solution-item p {
+    color: #68736c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.solution-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    color: #89938c;
+    font-size: 12px;
+}
+
+.no-solutions {
+    color: #89938c;
+    font-size: 14px;
+    margin-top: 20px;
+}

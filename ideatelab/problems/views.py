@@ -70,6 +70,7 @@ def problem_detail(request, problem_id):
 def problem_detail(request, problem_id):
 
     problem = get_object_or_404(Problem, id=problem_id)
+    solutions = problem.solutions.all().order_by('-created_at')
 
     investigations = problem.investigations.all().order_by('-created_at')
 
@@ -79,5 +80,6 @@ def problem_detail(request, problem_id):
         {
             'problem': problem,
             'investigations': investigations,
+            'solutions': solutions,
         }
     )
