@@ -626,3 +626,45 @@
         margin: 25px auto;
     }
 }
+/* Community Investigations */
+
+.investigations-list {
+    margin-top: 25px;
+}
+
+.investigation-item {
+    padding: 22px 0;
+    border-top: 1px solid #edf0ed;
+}
+
+.investigation-item h3 {
+    color: #26352c;
+    font-size: 18px;
+}
+
+.investigation-item h4 {
+    color: #267451;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.investigation-item p {
+    color: #68736c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.investigation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    color: #89938c;
+    font-size: 12px;
+}
+
+.no-investigations {
+    color: #89938c;
+    font-size: 14px;
+    margin-top: 20px;
+}

@@ -7,7 +7,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', include('accounts.urls')),
-    path('problems/', include('problems.urls')),
+    path('problems/', include('problems.urls')),path(
+    'investigations/',
+    include('investigations.urls')
+),
+
 ]
 
 if settings.DEBUG:

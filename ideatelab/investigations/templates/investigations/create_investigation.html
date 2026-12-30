@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Investigation | Ideatelab</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'investigations/styles.css' %}">
+</head>
+
+<body class="investigation-page">
+
+    <header class="investigation-header">
+        <a href="{% url 'dashboard' %}" class="brand">Ideatelab</a>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'explore_problems' %}">Explore Problems</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="investigation-container">
+
+        <div class="investigation-intro">
+            <span class="section-label">COMMUNITY RESEARCH</span>
+
+            <h1>Investigate a Problem</h1>
+
+            <p>
+                Explore the possible causes of this community challenge
+                and share your observations with other members.
+            </p>
+        </div>
+
+        <section class="investigation-problem">
+            <span>Investigating this problem</span>
+            <h2>{{ problem.title }}</h2>
+            <p>{{ problem.description|truncatewords:30 }}</p>
+        </section>
+
+        <section class="investigation-card">
+
+            <form method="POST" class="investigation-form">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="error-message">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="primary-button">
+                    Submit Investigation
+                </button>
+
+            </form>
+
+        </section>
+
+        <div class="investigation-back">
+            <a href="{% url 'problem_detail' problem.id %}">
+                ← Back to Problem Details
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

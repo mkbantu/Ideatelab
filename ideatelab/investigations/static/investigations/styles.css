@@ -1,0 +1,186 @@
+
+/* =================================
+   IDEATELAB - INVESTIGATIONS
+================================= */
+
+.investigation-page {
+    background: #f5f7f5;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.investigation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #e5eae6;
+}
+
+.investigation-header .brand {
+    color: #267451;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.investigation-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.investigation-header nav a {
+    color: #444;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.investigation-header nav a:hover {
+    color: #267451;
+}
+
+.investigation-container {
+    width: min(750px, 90%);
+    margin: 50px auto;
+}
+
+.investigation-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: #267451;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.investigation-intro h1 {
+    color: #26352c;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.investigation-intro p {
+    color: #68736c;
+    line-height: 1.7;
+}
+
+.investigation-problem {
+    background: #e8f3ed;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.investigation-problem span {
+    color: #267451;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.investigation-problem h2 {
+    color: #26352c;
+    font-size: 19px;
+}
+
+.investigation-problem p {
+    color: #68736c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.investigation-card {
+    background: white;
+    padding: 32px;
+    border: 1px solid #e6ebe7;
+    border-radius: 14px;
+}
+
+.investigation-form .form-group {
+    margin-bottom: 23px;
+}
+
+.investigation-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34443a;
+    font-weight: 600;
+}
+
+.investigation-form input,
+.investigation-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce3de;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.investigation-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.investigation-form input:focus,
+.investigation-form textarea:focus {
+    outline: none;
+    border-color: #267451;
+    box-shadow: 0 0 0 3px rgba(38, 116, 81, 0.1);
+}
+
+.investigation-form .primary-button {
+    width: 100%;
+    padding: 14px;
+    background: #267451;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.investigation-form .primary-button:hover {
+    background: #1d5c3e;
+}
+
+.error-message {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.investigation-back {
+    margin-top: 25px;
+}
+
+.investigation-back a {
+    color: #267451;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .investigation-header {
+        padding: 18px 5%;
+    }
+
+    .investigation-header nav {
+        gap: 12px;
+    }
+
+    .investigation-intro h1 {
+        font-size: 27px;
+    }
+
+    .investigation-card {
+        padding: 22px;
+    }
+}

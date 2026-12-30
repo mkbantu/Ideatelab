@@ -157,37 +157,70 @@
                 </section>
 
 
-                <!-- FUTURE INVESTIGATIONS -->
+                <!-- INVESTIGATIONS -->
                 <section class="detail-main-card">
 
                     <div class="detail-section-title">
-                        <h2>Investigations</h2>
+                        <h2>Community Investigations</h2>
 
                         <p>
-                            Understand the possible causes behind
-                            this community problem.
+                            Explore investigations and findings shared
+                            by members of the community.
                         </p>
                     </div>
 
-                    <div class="coming-feature">
-                        <span>🔬</span>
+                    <a href="{% url 'create_investigation' problem.id %}"
+                    class="detail-button primary-detail-button">
+                        + Start an Investigation
+                    </a>
 
-                        <div>
-                            <h3>Investigate this problem</h3>
+                    <div class="investigations-list">
 
-                            <p>
-                                Community members will be able to
-                                investigate causes, record observations
-                                and share findings here.
+                        {% for investigation in investigations %}
+
+                            <article class="investigation-item">
+
+                                <h3>{{ investigation.title }}</h3>
+
+                                <p>{{ investigation.description }}</p>
+
+                                <h4>Possible Cause</h4>
+
+                                <p>{{ investigation.possible_cause }}</p>
+
+                                <h4>Findings</h4>
+
+                                <p>
+                                    {{ investigation.findings|default:"No findings recorded yet." }}
+                                </p>
+
+                                <div class="investigation-meta">
+                                    <span>
+                                        Investigated by:
+                                        <strong>{{ investigation.investigated_by.username }}</strong>
+                                    </span>
+
+                                    <span>
+                                        {{ investigation.created_at|date:"d F Y" }}
+                                    </span>
+                                </div>
+
+                            </article>
+
+                        {% empty %}
+
+                            <p class="no-investigations">
+                                No investigations have been submitted yet.
+                                Be the first to investigate!
                             </p>
 
-                            <span class="feature-status">
-                                Coming soon
-                            </span>
-                        </div>
+                        {% endfor %}
+
                     </div>
 
                 </section>
+
+
 
 
                 <!-- FUTURE SOLUTIONS -->

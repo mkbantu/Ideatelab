@@ -66,17 +66,18 @@ def problem_detail(request, problem_id):
         {'problem': problem}
     )
 
-
 @login_required
 def problem_detail(request, problem_id):
 
-    problem = get_object_or_404(
-        Problem,
-        id=problem_id
-    )
+    problem = get_object_or_404(Problem, id=problem_id)
+
+    investigations = problem.investigations.all().order_by('-created_at')
 
     return render(
         request,
         'problems/problem_detail.html',
-        {'problem': problem}
+        {
+            'problem': problem,
+            'investigations': investigations,
+        }
     )
