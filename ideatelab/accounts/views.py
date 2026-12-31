@@ -4,15 +4,32 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import Group
 from .forms import RegisterForm,ProfileForm
 from .models import Profile
+from problems.models import Problem
+
+
+
+def home(request):
+    problems = Problem.objects.all().order_by('-created_at')
+
+    return render(
+        request,
+        'accounts/index.html',
+        {'problems': problems}
+    )
 
 def register(request):
     if request.method == 'POST':
         form = RegisterForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            user = form.save()
+
+            group = Group.objects.get(name='Community Members')
+            user.groups.add(group)
+
             return redirect('login')
 
     else:

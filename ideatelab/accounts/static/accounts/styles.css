@@ -503,3 +503,285 @@ a {
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
+
+
+/* ==============================
+   IDEATELAB HOMEPAGE
+================================ */
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.home-header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.home-header nav a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.home-header nav a:hover {
+    color: #2563eb;
+}
+
+.home-header nav .nav-button {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 7px;
+}
+
+.home-header nav .nav-button:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.home-hero {
+    padding: 100px 7%;
+    background: linear-gradient(120deg, #eff6ff, #f8fafc);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    color: #172554;
+    margin: 20px 0;
+}
+
+.hero-content > p:not(.hero-label) {
+    max-width: 600px;
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-actions a {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.3s ease;
+}
+
+.hero-actions a:hover {
+    background: #1d4ed8;
+}
+
+
+/* ==============================
+   PROBLEMS FEED
+================================ */
+
+.problems-feed {
+    padding: 75px 7%;
+}
+
+.feed-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.feed-heading p {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.feed-heading h2 {
+    color: #172554;
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.feed-heading > a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+
+/* ==============================
+   PROBLEM CARD
+================================ */
+
+.problem-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.problem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.problem-card > img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.problem-card-content {
+    padding: 22px;
+}
+
+.problem-category {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.problem-card h3 {
+    margin: 15px 0 10px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.problem-card h3 a {
+    color: #172554;
+    text-decoration: none;
+}
+
+.problem-card h3 a:hover {
+    color: #2563eb;
+}
+
+.problem-card-content > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.problem-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.view-problem {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.view-problem:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.home-footer {
+    padding: 25px 7%;
+    background: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 650px) {
+
+    .home-header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 5%;
+    }
+
+    .home-header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .home-hero {
+        padding: 65px 6%;
+    }
+
+    .problems-feed {
+        padding: 50px 6%;
+    }
+
+    .feed-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .problems-grid {
+        grid-template-columns: 1fr;
+    }
+}
