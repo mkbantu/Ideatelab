@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evaluate Solution | Ideatelab</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'solutions/styles.css' %}">
+</head>
+
+<body class="solution-page">
+
+    <header class="solution-header">
+        <a href="{% url 'problem_detail' solution.problem.id %}"
+           class="solution-logo">
+            Ideatelab
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            Dashboard
+        </a>
+    </header>
+
+    <main class="solution-container">
+
+        <div class="solution-heading">
+            <span class="solution-label">SOLUTION EVALUATION</span>
+
+            <h1>Evaluate a Solution</h1>
+
+            <p>
+                Record the progress and actual results of this proposed
+                solution. Your evaluation helps the community understand
+                whether the idea works in practice.
+            </p>
+        </div>
+
+        <section class="target-problem">
+            <h3>Problem being addressed</h3>
+
+            <h2>{{ solution.problem.title }}</h2>
+
+            <h3>Proposed Solution</h3>
+
+            <h2>{{ solution.title }}</h2>
+
+            <p>{{ solution.description }}</p>
+
+            <h3>Expected Impact</h3>
+
+            <p>{{ solution.expected_impact }}</p>
+        </section>
+
+        <section class="solution-form-card">
+
+            <h2>Evaluation Details</h2>
+
+            <p>
+                Update the current status and describe the actual
+                outcomes of the solution.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="solution-form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="submit-solution">
+                    Save Evaluation
+                </button>
+
+                <a href="{% url 'problem_detail' solution.problem.id %}">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

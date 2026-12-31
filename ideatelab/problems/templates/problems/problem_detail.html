@@ -238,6 +238,7 @@
                         + Propose a Solution
                     </a>
 
+
                     <div class="solutions-list">
 
                         {% for solution in solutions %}
@@ -274,6 +275,12 @@
                                     </span>
                                 </div>
 
+                                <!-- Evaluate Solution Link -->
+                                <a href="{% url 'evaluate_solution' solution.id %}"
+                                class="detail-button primary-detail-button">
+                                    Evaluate Solution
+                                </a>
+
                             </article>
 
                         {% empty %}
@@ -286,6 +293,8 @@
                         {% endfor %}
 
                     </div>
+
+                    
 
                 </section>
 

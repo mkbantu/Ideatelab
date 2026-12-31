@@ -34,3 +34,37 @@ class SolutionForm(forms.ModelForm):
                 'rows': 4,
             }),
         }
+
+
+class SolutionEvaluationForm(forms.ModelForm):
+
+    class Meta:
+        model = Solution
+        fields = ['status', 'results']
+
+        widgets = {
+            'status': forms.Select(),
+            'results': forms.Textarea(attrs={
+                'placeholder': 'Describe what happened when this solution was tested. What worked? What did not work?',
+                'rows': 6,
+            }),
+        }
+
+
+from .models import Solution, SolutionEvaluation
+
+
+class CommunityEvaluationForm(forms.ModelForm):
+
+    class Meta:
+        model = SolutionEvaluation
+        fields = ['status', 'results']
+
+        widgets = {
+            'status': forms.Select(),
+
+            'results': forms.Textarea(attrs={
+                'placeholder': 'Describe what happened when you tested this solution. What worked? What did not work?',
+                'rows': 6,
+            }),
+        }
