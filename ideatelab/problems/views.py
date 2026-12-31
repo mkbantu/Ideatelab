@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required,permission_required
 from .forms import ProblemForm
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Problem,ProblemImage
@@ -9,6 +9,7 @@ from .models import Problem,ProblemImage
 
 
 @login_required
+@permission_required('problems.add_problem')
 def report_problem(request):
 
     if request.method == 'POST':

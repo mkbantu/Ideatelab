@@ -280,6 +280,47 @@
                                 class="detail-button primary-detail-button">
                                     Evaluate Solution
                                 </a>
+                                <a href="{% url 'submit_community_evaluation' solution.id %}"
+                                    class="detail-button primary-detail-button">
+                                        Submit Community Evaluation
+                                    </a>
+                                <!-- COMMUNITY EVALUATIONS -->
+                                <div class="community-evaluations">
+
+                                    <h4>Community Evaluations</h4>
+
+                                    {% for evaluation in solution.evaluations.all %}
+
+                                        <div class="evaluation-item">
+
+                                            <p>
+                                                <strong>Evaluated by:</strong>
+                                                {{ evaluation.evaluated_by.username }}
+                                            </p>
+
+                                            <p>
+                                                <strong>Status:</strong>
+                                                {{ evaluation.get_status_display }}
+                                            </p>
+
+                                            <p>
+                                                <strong>Results:</strong>
+                                                {{ evaluation.results }}
+                                            </p>
+
+                                            <small>
+                                                {{ evaluation.created_at|date:"d F Y" }}
+                                            </small>
+
+                                        </div>
+
+                                    {% empty %}
+
+                                        <p>No community evaluations have been submitted yet.</p>
+
+                                    {% endfor %}
+
+                                </div>
 
                             </article>
 
